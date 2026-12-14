@@ -26,3 +26,5 @@ dist-ssr
 # notas e prints de revisão de design (locais)
 .impeccable
 .vercel
+
+.vercel
