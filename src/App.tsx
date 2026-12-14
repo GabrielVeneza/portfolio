@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { profile, whatsappUrl } from './config'
 import { useActiveSection, useScrolledPast, useSpotlight, useTheme } from './hooks'
-import { Intro, ThemeButton, sections } from './components/Intro'
+import { Header, Intro, Socials, sections } from './components/Intro'
 import { Projects } from './components/Projects'
 import { Services } from './components/Services'
 import { About } from './components/About'
@@ -27,31 +27,42 @@ export default function App() {
         Pular para o conteúdo
       </a>
       <div ref={spotRef} className="spotlight" aria-hidden="true" />
-      <ParticleField section={active} />
+      <ParticleField />
 
-      <div className="shell">
-        <div className="topbar" data-scrolled={scrolled}>
-          <a href="#" className="topbar-name">
-            {profile.name}
-          </a>
-          <ThemeButton theme={theme} onToggle={toggleTheme} />
+      <Header active={active} scrolled={scrolled} theme={theme} onToggleTheme={toggleTheme} />
+
+      <main id="conteudo" className="main">
+        <Intro />
+        <Projects />
+        <Services />
+        <About />
+        <Contact />
+      </main>
+
+      <footer className="footer">
+        <div className="wrap footer-inner">
+          <p>
+            <strong>{profile.name}</strong>
+            <span>
+              {profile.role} · {profile.city}
+            </span>
+          </p>
+          <div className="footer-links">
+            <a className="link" href={whatsappUrl()} target="_blank" rel="noreferrer">
+              WhatsApp
+            </a>
+            {profile.email && (
+              <a className="link" href={`mailto:${profile.email}`}>
+                {profile.email}
+              </a>
+            )}
+            <span className="footer-socials">
+              <Socials />
+            </span>
+          </div>
+          <p className="footer-copy">© {new Date().getFullYear()}</p>
         </div>
-
-        <Intro active={active} theme={theme} onToggleTheme={toggleTheme} />
-
-        <main id="conteudo" className="main">
-          <Projects />
-          <Services />
-          <About />
-          <Contact />
-          <footer className="footer">
-            <p>
-              Projetado e desenvolvido por {profile.name} com React e Vite. Tipografia Geist.{' '}
-              © {new Date().getFullYear()}
-            </p>
-          </footer>
-        </main>
-      </div>
+      </footer>
 
       <AnimatePresence>
         {showFab && (
@@ -66,8 +77,8 @@ export default function App() {
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
             transition={{ duration: 0.35, ease: [0.25, 1, 0.5, 1] }}
           >
-            <WhatsappIcon size={18} />
-            WhatsApp
+            <WhatsappIcon size={24} />
+            <span className="sr-only">Conversar no WhatsApp</span>
           </motion.a>
         )}
       </AnimatePresence>

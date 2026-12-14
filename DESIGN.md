@@ -30,39 +30,27 @@ colors:
 typography:
   display:
     fontFamily: "'Geist Variable', ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2.5rem, 4.4vw + 0.5rem, 3.75rem)"
+    fontSize: "clamp(2.75rem, 1.6rem + 5vw, 5.25rem)"
     fontWeight: 700
-    lineHeight: 1
-    letterSpacing: "-0.04em"
-  headline:
+    lineHeight: 0.95
+    letterSpacing: "-0.045em"
+  section:
     fontFamily: "'Geist Variable', ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.75rem"
+    fontSize: "clamp(2rem, 1.4rem + 2.2vw, 2.75rem)"
+    fontWeight: 650
+    lineHeight: 1.05
+    letterSpacing: "-0.035em"
+  title:
+    fontFamily: "'Geist Variable', ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.5rem"
     fontWeight: 650
     lineHeight: 1.15
     letterSpacing: "-0.03em"
-  headline-contact:
-    fontFamily: "'Geist Variable', ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1.75rem, 2.5vw + 1rem, 2.5rem)"
-    fontWeight: 650
-    lineHeight: 1.1
-    letterSpacing: "-0.035em"
-  subhead:
-    fontFamily: "'Geist Variable', ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1.125rem, 1vw + 0.85rem, 1.375rem)"
-    fontWeight: 500
-    lineHeight: 1.15
-    letterSpacing: "-0.015em"
-  title:
+  lead:
     fontFamily: "'Geist Variable', ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.125rem"
-    fontWeight: 600
-    lineHeight: 1.15
-    letterSpacing: "-0.015em"
-  body-lead:
-    fontFamily: "'Geist Variable', ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.0625rem"
     fontWeight: 400
-    lineHeight: 1.65
+    lineHeight: 1.6
   body:
     fontFamily: "'Geist Variable', ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
@@ -73,18 +61,13 @@ typography:
     fontFamily: "'Geist Variable', ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 500
-    lineHeight: 1.65
+    lineHeight: 1.5
   mono-meta:
     fontFamily: "'Geist Mono Variable', ui-monospace, 'SFMono-Regular', monospace"
     fontSize: "0.8125rem"
     fontWeight: 400
     letterSpacing: "0"
     fontFeature: "'tnum'"
-  mono-tag:
-    fontFamily: "'Geist Mono Variable', ui-monospace, 'SFMono-Regular', monospace"
-    fontSize: "0.75rem"
-    fontWeight: 400
-    lineHeight: 1.6
 rounded:
   sm: "4px"
   md: "8px"
@@ -95,8 +78,10 @@ spacing:
   md: "1.25rem"
   lg: "2rem"
   xl: "3rem"
-  section: "clamp(5rem, 10vw, 8rem)"
-  gutter: "clamp(1.25rem, 5vw, 6rem)"
+  block: "clamp(3rem, 2.25rem + 3vw, 5rem)"
+  section: "clamp(5.5rem, 4rem + 7vw, 10rem)"
+  gutter: "clamp(1.25rem, 4vw, 3rem)"
+  wrap: "72rem"
 components:
   button-primary:
     backgroundColor: "{colors.amber-accent}"
@@ -160,7 +145,7 @@ components:
 
 This is the category-standard developer portfolio, chosen on purpose and held to the craft bar of brittanychiang.com and leerob.com. Nothing in the system tries to be novel: a cool near-black ground, one grotesk family set with tight tracking, hairline borders, a single warm accent. The distinction is in precision, not invention: exact tracking per size, balanced headings, tabular mono for metadata, and motion that only ever rises and settles.
 
-Density is calm and editorial. On desktop the page is two columns: a sticky identity column on the left (name, role, offer, two actions, scrollspy nav, socials) and a scrolling work column on the right that opens on a real project screenshot. On mobile it collapses into a single column under a blurred sticky top bar, with a WhatsApp pill appearing once the intro scrolls away. Light mode is an equal citizen with its own tuned values, not an inversion.
+Density is calm and editorial, and the page speaks to a small-business owner first. It is one centered column (max 72rem) under a solid sticky header: name, section links and theme toggle (a menu sheet on mobile). The order follows a buyer's questions: who and what (hero with the particle monogram), proof (one case study, then two projects side by side, technical repos collapsed), what he sells and how working together goes (services, four steps), who he is (large portrait), and how to start (contact with WhatsApp first). Light mode is an equal citizen with its own tuned values, not an inversion.
 
 Rejected by the direction: gimmicks, neon glow, gradient blobs, glass cards.
 
@@ -207,31 +192,41 @@ A cool, nearly colorless neutral ladder carrying text and structure, with one wa
 **Character:** One neutral grotesk does everything, made precise by weight (400-700, with 650 as the house heading weight) and negative tracking that tightens as size grows. The mono is a metadata voice, never a display voice.
 
 ### Hierarchy
-- **Display** (700, clamp 2.5-3.75rem, 1.0, -0.04em): the name as h1 in the intro column. Once per page.
-- **Headline** (650, 1.75rem desktop, 1.15, -0.03em): section titles on desktop. On mobile the same heading becomes a 0.875rem/600 sticky blurred strip under the top bar.
-- **Headline Contact** (650, clamp 1.75-2.5rem, 1.1, -0.035em): the contact section's lead, which replaces the section title there.
-- **Subhead** (500, clamp 1.125-1.375rem, -0.015em): the role line under the name.
-- **Title** (600, 1.125rem, -0.015em): project titles, archive and form sub-headings; service titles go to 1.25rem/-0.02em.
-- **Body Lead** (400, 1.0625rem): intro pitch and contact sub-copy, capped at 26-32rem.
-- **Body** (400, 1rem, 1.65, ss01): everything else; descriptions capped near 36rem. `text-wrap: pretty` on paragraphs, `balance` on headings.
-- **Label** (500, 0.875rem): nav links, form labels, choice chips, project links.
-- **Mono Meta** (400, 0.8125rem, tabular): project kind and year, archive years, step counters.
-- **Mono Tag** (400, 0.75rem): stack tags.
+A closed scale of six steps plus display, exposed as `--fs-*` tokens; nothing else is allowed.
+- **Display** (`--fs-display`, 700, 0.95, -0.045em): the name as h1. Once per page.
+- **Section** (`--fs-2xl`, 650, 1.05, -0.035em): section H2s, the case-study title and the contact lead, at every breakpoint.
+- **Title** (`--fs-xl` 24px, 650, -0.03em): project titles, service titles, "Como funciona", and the hero role line (500).
+- **Lead** (`--fs-lg` 18px, 400, 1.6): hero pitch, section subs, case description, About lead (in `text`), contact sub-copy; step titles at 650.
+- **Body** (`--fs-base` 16px, 400, 1.65, ss01): everything else.
+- **Label** (`--fs-sm` 14px, 500): nav, buttons, form labels, chips, meta, stack line, notes.
+- **Mono meta** (`--fs-xs` 13px): years and step numbers only.
+
+One heading weight (650); 700 only for the display name.
 
 ### Named Rules
 **The Tracking Ladder Rule.** Letter-spacing tightens with size: 0 at label/mono, -0.015em at title, -0.03em at headline, -0.04em at display. Never positive tracking, never uppercase labels.
 
-**The Mono Is Metadata Rule.** Geist Mono sets only years, kinds, tags and counters. Headings, buttons and labels stay in Geist.
+**The Mono Is Metadata Rule.** Geist Mono sets only years and step numbers. Project kinds and stacks are plain label text, never chips. Headings, buttons and labels stay in Geist.
 
 ## Layout
 
-A centered shell (max 1280px) with a fluid gutter (`spacing.gutter`). From 1024px the shell is a flex row with a 4rem gap: the intro column (46%) is sticky at the top, full viewport height, its content spaced between the identity block and the foot (socials, divider, theme toggle); the main column (52%) scrolls with 6rem vertical padding. Below 1024px it is one column: a 4rem sticky top bar with name and theme toggle, blurred `bg` at 85% and a hairline that appears once scrolled, then intro, then content.
+One column. `.wrap` centers content at 72rem with a fluid gutter. The header is sticky and opaque (no translucent bars), 4rem tall, with a hairline once scrolled; below 768px the section links move into a menu sheet opened by a 44px button.
 
-Sections are separated by `spacing.section`. Inside sections the rhythm is rem-based: 0.4rem in tight clusters (tags, icon gaps), 0.75rem between buttons, 1-1.25rem between stacked items and form fields, 2-3rem between sub-blocks. Two-column sub-grids (services, steps, form rows, about with portrait) switch on at 640px. The archive drops its stack column below 640px.
+Rhythm is two-tier: `spacing.section` (88-160px) between sections, `spacing.block` (48-80px) between blocks inside a section, and 0.6-1.5rem inside a group. Every section opens with an in-flow H2 at the section size, an optional one-line lead in `lead` type, then `spacing.block` before content. More space above a heading than below it.
+
+Section order and composition:
+- **Hero:** two columns from 900px (text 1.35fr, particle stage 1fr); one column on mobile with full-width buttons and no stage.
+- **Projetos:** the first featured project is a case study (full-width 16:10 shot, then a two-column body: title, meta, outcome sentence and links on the left; highlight checklist, honesty note and stack line on the right). The next featured projects sit two-up from 768px. Older technical repos live in a closed `<details>` ("Mais projetos técnicos").
+- **Serviços:** two cells in the hairline grid, then "Como funciona" as four columns (two at 640px), each step a hairline top rule, an accent mono number, a title and a short line.
+- **Sobre:** portrait (4:5, up to 26rem) beside the heading and prose from 768px.
+- **Contato:** two columns from 900px: avatar, lead, sub-copy and the WhatsApp primary button; the form in a hairline box whose submit is a ghost button labelled with where it sends.
+- **Footer:** name and role, WhatsApp link, socials, year.
+
+Line length: running copy capped at 34-36rem.
 
 ## Elevation & Depth
 
-Flat. No box-shadows anywhere at rest or on hover; depth comes from tonal steps (ground, surface, surface-2) and 1px hairlines. The two translucent layers are functional, not decorative: the sticky top bar and mobile section titles blur the content behind them (bg at 85%, 12px blur). The cursor-following radial spotlight (600px circle of `spot`) is the one atmospheric layer, desktop pointer only.
+Flat. No box-shadows anywhere at rest or on hover; depth comes from tonal steps (ground, surface, surface-2) and 1px hairlines. The header is opaque; no bar is translucent, so content never ghosts behind chrome. The cursor-following radial spotlight (600px circle of `spot`) is the one atmospheric layer, desktop pointer only.
 
 ### Shadow Vocabulary
 - **Focus halo** (`box-shadow: 0 0 0 3px accent-soft`): input focus only, paired with an accent border.
@@ -254,17 +249,17 @@ Confident and compact, never loud.
 - **Hover / Focus:** primary mixes 12% of text into the accent; all buttons press down 1px on active; focus is the global 2px accent outline at 3px offset. Transitions 200ms ease-out-quart.
 - **Ghost:** transparent with a hairline border and text color; hover raises the border to text-3 and fills with surface.
 - **Icon button:** 2.5rem square, transparent, text-2; hover fills surface and brightens to text. Used for socials and the theme toggle.
-- **Floating WhatsApp (mobile):** the primary button fixed bottom-right with a 4px ground-colored outline ring; enters with a 350ms rise and hides at the contact section and on desktop.
+- **Large:** `btn-lg` (3.25rem, 1rem text) for the hero and contact actions; full width below 640px.
+- **One primary per view:** the WhatsApp button is the only accent fill in any viewport; the form submit and secondary actions are ghost.
 
 ### Chips
-- **Tags:** mono 0.75rem on surface-2, 4px radius, no border. Static, non-interactive.
 - **Choice chips:** pill, hairline border, label type in text-2; hover brightens border and text; selected takes the accent border and accent-soft fill.
 
 ### Cards / Containers
-- **Project item:** screenshot frame (16:10, 8px radius, hairline, surface-2 fill, image anchored top) over title row, description, tags and an optional code link. On desktop the whole item is the link target, pads 1.25rem, fills surface on hover while siblings dim to 50%, the title turns accent and its arrow nudges up-right, the image scales to 1.025 over 700ms.
+- **Project item:** screenshot frame (16:10, 8px radius, hairline, surface-2 fill, image anchored top) over title, meta (kind + mono year), an outcome sentence and two text links: "Ver o site no ar" (accent underline) and "Código" (quiet). Projects are described by what they do for the business, not by stack.
 - **Service cells:** ground-filled cells inside the hairline grid, 1.75rem by 1.5rem padding, checklist with muted check icons.
-- **Archive table:** hairline-ruled rows, mono year column, name with a small description underneath, row hover fills surface.
-- **Steps:** numbered with a 2rem circular hairline counter in mono.
+- **Archive:** a closed `<details>` with a count; rows of mono year, name and short description, each row a link to the repo; name turns accent on hover.
+- **Steps:** hairline top rule, accent mono number, lead-size title, label-size body.
 
 ### Inputs / Fields
 - **Style:** surface fill, hairline border, 8px radius, 2.875rem minimum height, text-3 placeholder, accent caret. Labels above in label type, optional hints in text-3.
@@ -272,14 +267,15 @@ Confident and compact, never loud.
 - **Error / Disabled:** invalid state turns the border red with red helper text below; disabled buttons drop to 60% opacity with a progress cursor and an inline spinner.
 
 ### Navigation
-- **Scrollspy (desktop):** vertical list of label-type links in text-3, each preceded by a 1px rule 2rem long. Hover and current brighten to text and extend the rule to 4rem; the current item's rule turns accent. Hidden below 1024px.
-- **Mobile:** the sticky top bar with name and theme toggle; section titles stick beneath it as blurred strips.
+- **Header (all sizes):** solid `bg`, name left, section links right in label type (text-3; hover and current go to text, current gets a 1px accent underline that scales in from the left), theme toggle. No section is current while the hero is on screen.
+- **Mobile (<768px):** the links collapse into a sheet under the header (18px links on hairline rows, Escape or a link closes it), opened by a 44px menu button.
+- **Floating WhatsApp (<900px):** a 56px round accent button, icon only with a screen-reader label, shown after the hero and hidden in Contato. The footer reserves 6rem so it never covers content.
 
 ### Spotlight
 A fixed, pointer-events-none radial gradient that follows the cursor across the page at 7-8% accent tint, fading in over 600ms. The system's quiet atmosphere; keep it this faint.
 
 ### Particle monogram (signature)
-A fixed full-viewport canvas (`.particles`, Canvas 2D) whose particles assemble into a Geist 700 glyph inside the `.stage` box: `GO` at the top of the page, then `</>` Projetos, `{ }` Serviços, `Oi!` Sobre, `@` Contato, following the scrollspy. Particles flee the pointer (radius 110px desktop / 70px touch) and spring back (k 0.045, damping 0.8); morphs sweep left-to-right with a staggered start. About 16% of particles are `accent`, the rest `text-3`; 26–60 faint ambient motes drift across the viewport. Desktop: the stage fills the left column between nav and socials. Mobile: it sits beside the social icons and adds no height. Budgets: 1300 particles desktop, 520 touch/small, DPR capped at 2 / 1.5; the loop stops when the tab is hidden; under reduced motion a static glyph is drawn per section. This is the page's single "wow" moment: do not add competing animated backgrounds.
+A fixed full-viewport canvas (`.particles`, Canvas 2D) whose particles assemble into `GO` (Geist 700) inside the hero's `.stage` box and scroll away with it. The stage exists from 900px; without it (mobile) only the ambient motes draw. Particles flee the pointer (radius 110px desktop / 70px touch) and spring back (k 0.045, damping 0.8); morphs sweep left-to-right with a staggered start. About 16% of particles are `accent`, the rest `text-3`; 26–60 faint ambient motes drift across the viewport. Budgets: 1300 particles desktop, 520 touch/small, DPR capped at 2 / 1.5; the loop stops when the tab is hidden; under reduced motion a static glyph is drawn per section. This is the page's single "wow" moment: do not add competing animated backgrounds.
 
 ### Project screenshot (3D + lightbox)
 The screenshot is a button. On fine pointers it tilts toward the cursor (max ±5° Y, ±4° X, 1000px perspective) with a soft white glare following the pointer and an "Ampliar" pill. Click/tap opens a native `<dialog>` lightbox; the image morphs from card to lightbox with a View Transition (`view-transition-name: shot-<index>`, 550ms ease-out-quart), falling back to an instant open where unsupported or under reduced motion. Escape, the close button or a backdrop click close it, and focus returns to the trigger.
@@ -296,7 +292,7 @@ The screenshot is a button. On fine pointers it tilts toward the cursor (max ±5
 
 ### Don't:
 - **Don't** add box-shadows to cards, buttons or images; the input focus halo is the only shadow.
-- **Don't** use neon glow, gradient blobs or glass cards; backdrop blur is only for the sticky bars.
+- **Don't** use neon glow, gradient blobs, glass cards or translucent sticky bars; backdrop blur is only for the lightbox scrim.
 - **Don't** set headings, buttons or labels in Geist Mono, and don't use uppercase tracked labels.
 - **Don't** introduce a second accent hue; red exists only for form errors.
 - **Don't** give controls or containers radii other than 4px, 8px and full pill.

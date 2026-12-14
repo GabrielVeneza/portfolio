@@ -49,15 +49,8 @@ function sampleGlyph(text: string, count: number, maxW: number, maxH: number) {
   return out
 }
 
-export function ParticleField({ section }: { section: string }) {
+export function ParticleField() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const sectionRef = useRef(section)
-  const api = useRef<{ setShape: (k: string) => void } | null>(null)
-
-  useEffect(() => {
-    sectionRef.current = section
-    api.current?.setShape(section)
-  }, [section])
 
   useEffect(() => {
     const canvas = canvasRef.current!
@@ -140,7 +133,8 @@ export function ParticleField({ section }: { section: string }) {
       if (reduce) draw(true)
     }
 
-    const currentKey = () => (window.scrollY < 160 ? 'top' : sectionRef.current)
+    // o monograma vive só na apresentação; as outras formas ficam para outro uso
+    const currentKey = () => 'top'
 
     const draw = (snap = false) => {
       const box = stageBox()
@@ -163,6 +157,12 @@ export function ParticleField({ section }: { section: string }) {
         ctx.beginPath()
         ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2)
         ctx.fill()
+      }
+
+      // sem palco (celular) ou palco fora da tela: só os pontos soltos
+      if (!box || box.bottom < -40 || box.top > H + 40) {
+        ctx.globalAlpha = 1
+        return
       }
 
       const R = small ? 70 : 110
@@ -221,14 +221,6 @@ export function ParticleField({ section }: { section: string }) {
     const stop = () => {
       running = false
       cancelAnimationFrame(raf)
-    }
-
-    api.current = {
-      setShape: (key) => {
-        const k = window.scrollY < 160 ? 'top' : key
-        if (k !== shapeKey) buildShape(k)
-        if (reduce) draw(true)
-      },
     }
 
     const onMove = (e: PointerEvent) => {

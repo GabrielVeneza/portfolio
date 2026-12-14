@@ -24,13 +24,14 @@ export function useTheme() {
 
 /** Which section is currently being read (for the nav indicator). */
 export function useActiveSection(ids: string[]) {
-  const [active, setActive] = useState(ids[0])
+  const [active, setActive] = useState('')
 
   useEffect(() => {
     const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[]
     const onScroll = () => {
       const probe = window.innerHeight * 0.35
-      let current = ids[0]
+      // na apresentação, nenhuma seção está ativa
+      let current = ''
       for (const el of els) {
         if (el.getBoundingClientRect().top <= probe) current = el.id
       }

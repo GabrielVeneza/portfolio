@@ -37,10 +37,13 @@ const steps = [
 
 export function Services() {
   return (
-    <section id="servicos" className="section" aria-labelledby="servicos-title">
-      <h2 id="servicos-title" className="section-title">
-        Serviços
-      </h2>
+    <section id="servicos" className="section wrap" aria-labelledby="servicos-title">
+      <header className="section-head">
+        <h2 id="servicos-title" className="section-title">
+          Serviços
+        </h2>
+        <p className="section-sub">Dois tipos de trabalho, do site da sua loja ao sistema da sua equipe.</p>
+      </header>
       <div className="services">
         {services.map((s, i) => (
           <motion.article
@@ -67,9 +70,12 @@ export function Services() {
       </div>
 
       <h3 className="steps-title">Como funciona</h3>
-      <ol className="steps" style={{ marginTop: '1.5rem' }}>
-        {steps.map((s) => (
+      <ol className="steps">
+        {steps.map((s, i) => (
           <li key={s.title} className="step">
+            <span className="step-n mono" aria-hidden="true">
+              {i + 1}
+            </span>
             <h4>{s.title}</h4>
             <p>{s.body}</p>
           </li>

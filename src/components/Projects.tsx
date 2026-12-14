@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState, type PointerEvent as RPointerEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { motion } from 'motion/react'
-import { ArrowUpRight, Maximize2, X } from 'lucide-react'
+import { ArrowUpRight, Check, ChevronDown, Maximize2, X } from 'lucide-react'
 import { archive, featured, type Project } from '../data/projects'
 import { GithubIcon } from './Icons'
 
@@ -89,79 +89,69 @@ function ProjectDialog({ project, index, onClose }: { project: Project; index: n
 
 const ease = [0.25, 1, 0.5, 1] as const
 
-function ProjectItem({
-  project,
-  index,
-  isOpen,
-  onOpen,
-}: {
-  project: Project
-  index: number
-  isOpen: boolean
-  onOpen: () => void
-}) {
-  const href = project.live ?? project.repo
-  const external = project.live ? 'site no ar' : 'código no GitHub'
+function Shot({ project, index, isOpen, onOpen, eager }: { project: Project; index: number; isOpen: boolean; onOpen: () => void; eager?: boolean }) {
+  if (!project.image) return null
   return (
-    <li className="project">
-      {project.image && (
-        <motion.figure
-          className="shot"
-          initial={index === 0 ? false : { clipPath: 'inset(0 0 14% 0)', opacity: 0.001 }}
-          whileInView={{ clipPath: 'inset(0 0 0% 0)', opacity: 1, transitionEnd: { clipPath: 'none' } }}
-          viewport={{ once: true, margin: '0px 0px -8% 0px' }}
-          transition={{ duration: 0.9, ease }}
-        >
-          <button
-            type="button"
-            className="shot-btn"
-            onClick={onOpen}
-            onPointerMove={tilt}
-            onPointerLeave={untilt}
-            aria-label={`Ampliar a tela de ${project.title}`}
-          >
-            <img
-              src={project.image}
-              alt=""
-              width={1280}
-              height={800}
-              loading={index < 2 ? 'eager' : 'lazy'}
-              decoding="async"
-              style={{ viewTransitionName: isOpen ? 'none' : `shot-${index}` }}
-            />
-            <span className="shot-glare" aria-hidden="true" />
-            <span className="shot-hint" aria-hidden="true">
-              <Maximize2 size={14} strokeWidth={2} />
-              Ampliar
-            </span>
-          </button>
-        </motion.figure>
-      )}
-      <div>
-        <div className="project-head">
-          <h3 className="project-title">
-            <a href={href} target="_blank" rel="noreferrer">
-              {project.title}
-              <span style={{ whiteSpace: 'nowrap' }}>&#8288;<ArrowUpRight size={17} strokeWidth={2} aria-hidden="true" /></span>
-              <span className="sr-only">({external}, abre em nova aba)</span>
-            </a>
-          </h3>
-          <span className="project-meta mono">
-            {project.kind} · {project.year}
-          </span>
-        </div>
-        <p className="project-desc">{project.description}</p>
-        <ul className="tags" aria-label="Tecnologias">
-          {project.stack.map((t) => (
-            <li key={t} className="tag">
-              {t}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </li>
+    <motion.figure
+      className="shot"
+      initial={eager ? false : { clipPath: 'inset(0 0 14% 0)', opacity: 0.001 }}
+      whileInView={{ clipPath: 'inset(0 0 0% 0)', opacity: 1, transitionEnd: { clipPath: 'none' } }}
+      viewport={{ once: true, margin: '0px 0px -8% 0px' }}
+      transition={{ duration: 0.9, ease }}
+    >
+      <button
+        type="button"
+        className="shot-btn"
+        onClick={onOpen}
+        onPointerMove={tilt}
+        onPointerLeave={untilt}
+        aria-label={`Ampliar a tela de ${project.title}`}
+      >
+        <img
+          src={project.image}
+          alt=""
+          width={1280}
+          height={800}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+          style={{ viewTransitionName: isOpen ? 'none' : `shot-${index}` }}
+        />
+        <span className="shot-glare" aria-hidden="true" />
+        <span className="shot-hint" aria-hidden="true">
+          <Maximize2 size={14} strokeWidth={2} />
+          Ampliar
+        </span>
+      </button>
+    </motion.figure>
   )
 }
+
+function Links({ project }: { project: Project }) {
+  return (
+    <p className="project-links">
+      {project.live && (
+        <a className="link" href={project.live} target="_blank" rel="noreferrer">
+          Ver o site no ar
+          <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
+          <span className="sr-only"> de {project.title} (abre em nova aba)</span>
+        </a>
+      )}
+      {project.repo && (
+        <a className="link link-quiet" href={project.repo} target="_blank" rel="noreferrer">
+          Código
+          <span className="sr-only"> de {project.title} no GitHub (abre em nova aba)</span>
+        </a>
+      )}
+    </p>
+  )
+}
+
+const Stack = ({ project }: { project: Project }) => (
+  <p className="project-stack">
+    <span className="sr-only">Feito com: </span>
+    {project.stack.join(' · ')}
+  </p>
+)
 
 export function Projects() {
   const [open, setOpen] = useState<number | null>(null)
@@ -176,58 +166,88 @@ export function Projects() {
     lastTrigger.current?.focus({ preventScroll: true })
   }
 
+  const [lead, ...rest] = featured
+  const others = archive.filter((p) => !p.study).sort((a, b) => b.year - a.year)
+
   return (
-    <section id="projetos" className="section" aria-labelledby="projetos-title">
-      <h2 id="projetos-title" className="section-title">
-        Projetos
-      </h2>
-      <ul className="projects">
-        {featured.map((p, i) => (
-          <ProjectItem key={p.title} project={p} index={i} isOpen={open === i} onOpen={() => openAt(i)} />
+    <section id="projetos" className="section wrap" aria-labelledby="projetos-title">
+      <header className="section-head">
+        <h2 id="projetos-title" className="section-title">
+          Projetos
+        </h2>
+        <p className="section-sub">Sites e sistemas publicados, que você pode abrir e testar agora.</p>
+      </header>
+
+      <article className="case">
+        <Shot project={lead} index={0} isOpen={open === 0} onOpen={() => openAt(0)} eager />
+        <div className="case-body">
+          <div>
+            <h3 className="case-title">{lead.title}</h3>
+            <p className="project-meta">
+              {lead.kind} <span className="mono">{lead.year}</span>
+            </p>
+            <p className="case-desc">{lead.description}</p>
+            <Links project={lead} />
+          </div>
+          <div>
+            {lead.highlights && (
+              <ul className="checks">
+                {lead.highlights.map((h) => (
+                  <li key={h}>
+                    <Check size={16} strokeWidth={2.25} aria-hidden="true" />
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {lead.note && <p className="case-note">{lead.note}</p>}
+            <Stack project={lead} />
+          </div>
+        </div>
+      </article>
+
+      <ul className="project-grid">
+        {rest.map((p, i) => (
+          <li key={p.title} className="project">
+            <Shot project={p} index={i + 1} isOpen={open === i + 1} onOpen={() => openAt(i + 1)} />
+            <h3 className="project-title">{p.title}</h3>
+            <p className="project-meta">
+              {p.kind} <span className="mono">{p.year}</span>
+            </p>
+            <p className="project-desc">{p.description}</p>
+            <Links project={p} />
+          </li>
         ))}
       </ul>
+
       {open !== null && <ProjectDialog project={featured[open]} index={open} onClose={close} />}
 
-      <div className="archive">
-        <h3>Outros projetos</h3>
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Ano</th>
-              <th scope="col">Projeto</th>
-              <th scope="col" className="stack">
-                Feito com
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {archive
-              .filter((p) => !p.study)
-              .sort((a, b) => b.year - a.year)
-              .map((p) => (
-                <tr key={p.title}>
-                  <td className="year mono">{p.year}</td>
-                  <td className="name">
-                    {p.repo ? (
-                      <a className="row-link" href={p.repo} target="_blank" rel="noreferrer">
-                        {p.title}
-                        <span className="sr-only"> (código no GitHub, abre em nova aba)</span>
-                      </a>
-                    ) : (
-                      p.title
-                    )}
-                    <small>{p.description}</small>
-                  </td>
-                  <td className="stack">{p.stack.join(' · ')}</td>
-                </tr>
-              ))}
-          </tbody>
-        </table>
-        <a className="archive-more" href="https://github.com/GabrielVeneza" target="_blank" rel="noreferrer">
-          Ver todos no GitHub
+      <details className="archive">
+        <summary>
+          <span>
+            Mais projetos técnicos <span className="archive-count">{others.length}</span>
+          </span>
+          <ChevronDown size={18} strokeWidth={1.75} aria-hidden="true" />
+        </summary>
+        <ul className="archive-list">
+          {others.map((p) => (
+            <li key={p.title}>
+              <a href={p.repo} target="_blank" rel="noreferrer">
+                <span className="mono archive-year">{p.year}</span>
+                <span className="archive-name">
+                  {p.title}
+                  <span className="sr-only"> (código no GitHub, abre em nova aba)</span>
+                </span>
+                <span className="archive-desc">{p.description}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a className="link archive-more" href="https://github.com/GabrielVeneza" target="_blank" rel="noreferrer">
+          Ver tudo no GitHub
           <ArrowUpRight size={15} aria-hidden="true" />
         </a>
-      </div>
+      </details>
     </section>
   )
 }

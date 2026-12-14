@@ -70,33 +70,38 @@ export function Contact() {
     setStatus('opened')
   }
 
+  const sendLabel = profile.formspreeId ? 'Enviar mensagem' : profile.email ? 'Enviar por e-mail' : 'Enviar pelo WhatsApp'
+
   const errorProps = (key: keyof Errors) =>
     errors[key] ? { 'aria-invalid': true as const, 'aria-describedby': `${key}-error` } : {}
 
   return (
-    <section id="contato" className="section" aria-labelledby="contato-title">
-      <h2 id="contato-title" className="contact-lead">
-        Tem um projeto em mente? Vamos conversar.
-      </h2>
-      <p className="contact-sub">
-        Me chame no WhatsApp ou deixe uma mensagem abaixo contando o que você precisa. Eu respondo para
-        entender melhor e combinarmos os próximos passos.
-      </p>
-      <div className="contact-actions">
-        <a className="btn btn-primary" href={whatsappUrl()} target="_blank" rel="noreferrer">
-          <WhatsappIcon size={18} />
-          Conversar no WhatsApp
-        </a>
-        {profile.email && (
-          <a className="btn btn-ghost" href={`mailto:${profile.email}`}>
-            <Mail size={17} strokeWidth={1.75} />
-            {profile.email}
+    <section id="contato" className="section wrap contact" aria-labelledby="contato-title">
+      <div className="contact-intro">
+        <img className="contact-avatar" src="/gabriel.webp" alt="" width={64} height={64} loading="lazy" />
+        <h2 id="contato-title" className="contact-lead">
+          Tem um projeto em mente? Vamos conversar.
+        </h2>
+        <p className="contact-sub">
+          Me conte o que você precisa. Eu respondo, tiro as dúvidas e mando uma proposta com escopo, prazo
+          e valor, sem compromisso.
+        </p>
+        <div className="contact-actions">
+          <a className="btn btn-primary btn-lg" href={whatsappUrl()} target="_blank" rel="noreferrer">
+            <WhatsappIcon size={18} />
+            Conversar no WhatsApp
           </a>
-        )}
+          {profile.email && (
+            <a className="btn btn-ghost btn-lg" href={`mailto:${profile.email}`}>
+              <Mail size={17} strokeWidth={1.75} />
+              {profile.email}
+            </a>
+          )}
+        </div>
       </div>
 
       <form className="form" noValidate onSubmit={onSubmit}>
-        <h3 className="form-title">Ou envie uma mensagem</h3>
+        <h3 className="form-title">Prefere escrever? Deixe os detalhes aqui</h3>
         <div className="form-row">
           <div className="field">
             <label htmlFor="name">Seu nome</label>
@@ -157,9 +162,9 @@ export function Contact() {
         </div>
 
         <div className="form-foot">
-          <button className="btn btn-primary" type="submit" disabled={status === 'sending'}>
+          <button className="btn btn-ghost" type="submit" disabled={status === 'sending'}>
             {status === 'sending' ? <span className="spinner" aria-hidden="true" /> : <Send size={16} strokeWidth={2} />}
-            {status === 'sending' ? 'Enviando…' : 'Enviar mensagem'}
+            {status === 'sending' ? 'Enviando…' : sendLabel}
           </button>
           {!profile.formspreeId && (
             <span className="form-note">

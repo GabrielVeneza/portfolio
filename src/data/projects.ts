@@ -7,23 +7,36 @@ export type Project = {
   title: string
   year: number
   kind: 'Site' | 'Landing page' | 'Sistema web' | 'Aplicação web' | 'Ferramenta'
+  /** uma frase sobre o resultado, na língua de quem contrata */
   description: string
   stack: string[]
   image?: string
   live?: string
   repo?: string
+  /** só no estudo de caso: o que o projeto entrega, em itens curtos */
+  highlights?: string[]
+  /** aviso curto, ex.: projeto de demonstração */
+  note?: string
   /** estudos/cursos: ficam no arquivo mas não aparecem no site */
   study?: boolean
 }
 
+/** O primeiro vira o estudo de caso em destaque; os seguintes aparecem lado a lado. */
 export const featured: Project[] = [
   {
     title: 'Barbearia Seu Zé',
     year: 2026,
     kind: 'Sistema web',
     description:
-      'Site de barbearia com agendamento online em 5 passos e painel do barbeiro: agenda do dia por profissional, status dos atendimentos, faturamento e histórico de clientes.',
-    stack: ['React', 'TypeScript', 'Vite', 'React Router'],
+      'O cliente escolhe o serviço, o barbeiro e o horário pelo celular, sem precisar ligar. Do outro lado, o barbeiro tem um painel com a agenda do dia, os clientes e o faturamento da semana.',
+    highlights: [
+      'Agendamento online em 5 passos, só com horários livres',
+      'Confirmação pronta para mandar no WhatsApp',
+      'Painel com agenda por barbeiro, faltas e cancelamentos',
+      'Resumo de faturamento e histórico de cada cliente',
+    ],
+    note: 'Barbearia fictícia, feita como demonstração.',
+    stack: ['React', 'TypeScript', 'Vite'],
     image: '/projects/barbearia.webp',
     live: 'https://barbearia-six-rho.vercel.app',
     repo: 'https://github.com/GabrielVeneza/barbearia',
@@ -32,8 +45,7 @@ export const featured: Project[] = [
     title: 'Hamburgueria Food Peek',
     year: 2024,
     kind: 'Landing page',
-    description:
-      'Landing page para hamburgueria: apresentação do produto, cardápio e chamada direta para o pedido, ajustada para celular.',
+    description: 'Página de hamburgueria que mostra o cardápio e leva o cliente direto para o pedido no WhatsApp.',
     stack: ['HTML', 'CSS', 'JavaScript'],
     image: '/projects/hamburguer.webp',
     live: 'https://hamburguer-landing.vercel.app',
@@ -43,8 +55,7 @@ export const featured: Project[] = [
     title: 'Buscador de CEP',
     year: 2023,
     kind: 'Ferramenta',
-    description:
-      'Digite o CEP e veja rua, bairro, cidade e DDD na hora, consultando a API pública ViaCEP.',
+    description: 'Digite o CEP e veja rua, bairro, cidade e DDD na hora, sem cadastro.',
     stack: ['React', 'Axios', 'Framer Motion'],
     image: '/projects/cep.webp',
     live: 'https://buscador-de-cep-five-rho.vercel.app',

@@ -1,5 +1,6 @@
+import { useEffect, useState } from 'react'
 import { motion, type Variants } from 'motion/react'
-import { MapPin, Moon, Sun } from 'lucide-react'
+import { ArrowDown, MapPin, Menu, Moon, Sun, X } from 'lucide-react'
 import { profile, whatsappUrl } from '../config'
 import type { Theme } from '../hooks'
 import { GithubIcon, InstagramIcon, LinkedinIcon, WhatsappIcon } from './Icons'
@@ -21,8 +22,6 @@ const item: Variants = {
   hidden: { opacity: 0, y: 18 },
   show: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
 }
-
-type Props = { active: string; theme: Theme; onToggleTheme: () => void }
 
 export function ThemeButton({ theme, onToggle }: { theme: Theme; onToggle: () => void }) {
   const next = theme === 'dark' ? 'claro' : 'escuro'
@@ -49,61 +48,86 @@ export function Socials() {
   )
 }
 
-export function Intro({ active, theme, onToggleTheme }: Props) {
-  return (
-    <header className="intro">
-      <motion.div variants={container} initial="hidden" animate="show">
-        <motion.h1 variants={item} className="intro-name">
-          {profile.name}
-        </motion.h1>
-        <motion.p variants={item} className="intro-role">
-          {profile.role}{' '}
-          <span className="intro-city">
-            <MapPin size={15} strokeWidth={1.75} aria-hidden="true" />
-            {profile.city}
-          </span>
-        </motion.p>
-        <motion.p variants={item} className="intro-pitch">
-          Crio sites, landing pages e sistemas web para pequenos negócios e startups. Rápidos, bonitos em
-          qualquer tela e fáceis de manter.
-        </motion.p>
-        <motion.div variants={item} className="intro-actions">
-          <a className="btn btn-primary" href={whatsappUrl()} target="_blank" rel="noreferrer">
-            <WhatsappIcon size={18} />
-            Conversar no WhatsApp
-          </a>
-          <a className="btn btn-ghost" href="#contato">
-            Pedir orçamento
-          </a>
-        </motion.div>
+type HeaderProps = { active: string; scrolled: boolean; theme: Theme; onToggleTheme: () => void }
 
-        <motion.nav variants={item} className="nav" aria-label="Seções">
+/** Barra fixa no topo: nome, seções e tema. No celular as seções abrem num menu. */
+export function Header({ active, scrolled, theme, onToggleTheme }: HeaderProps) {
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  return (
+    <header className="header" data-scrolled={scrolled} data-open={open}>
+      <div className="header-inner">
+        <a href="#" className="header-name" onClick={() => setOpen(false)}>
+          {profile.name}
+        </a>
+        <nav id="menu" className="nav" aria-label="Seções">
           <ul>
             {sections.map((s) => (
               <li key={s.id}>
-                <a href={`#${s.id}`} aria-current={active === s.id ? 'true' : undefined}>
+                <a href={`#${s.id}`} aria-current={active === s.id ? 'true' : undefined} onClick={() => setOpen(false)}>
                   {s.label}
                 </a>
               </li>
             ))}
           </ul>
-        </motion.nav>
-      </motion.div>
-
-      <div className="stage" aria-hidden="true" />
-
-      <motion.div
-        className="intro-foot"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.6, ease }}
-      >
-        <Socials />
-        <span className="divider desktop-only" aria-hidden="true" />
-        <span className="desktop-only">
+        </nav>
+        <div className="header-tools">
           <ThemeButton theme={theme} onToggle={onToggleTheme} />
-        </span>
-      </motion.div>
+          <button
+            type="button"
+            className="icon-btn menu-btn"
+            aria-expanded={open}
+            aria-controls="menu"
+            aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+            onClick={() => setOpen((o) => !o)}
+          >
+            {open ? <X size={20} strokeWidth={1.75} /> : <Menu size={20} strokeWidth={1.75} />}
+          </button>
+        </div>
+      </div>
     </header>
+  )
+}
+
+export function Intro() {
+  return (
+    <section className="hero wrap" aria-labelledby="hero-title">
+      <motion.div className="hero-text" variants={container} initial="hidden" animate="show">
+        <motion.h1 variants={item} id="hero-title" className="hero-name">
+          {profile.name}
+        </motion.h1>
+        <motion.p variants={item} className="hero-role">
+          {profile.role}
+          <span className="hero-city">
+            <MapPin size={16} strokeWidth={1.75} aria-hidden="true" />
+            {profile.city}
+          </span>
+        </motion.p>
+        <motion.p variants={item} className="hero-pitch">
+          Faço sites que levam o cliente direto para o seu WhatsApp e sistemas que organizam o dia a dia
+          do seu negócio. Rápidos, bonitos no celular e fáceis de manter.
+        </motion.p>
+        <motion.div variants={item} className="hero-actions">
+          <a className="btn btn-primary btn-lg" href={whatsappUrl()} target="_blank" rel="noreferrer">
+            <WhatsappIcon size={18} />
+            Conversar no WhatsApp
+          </a>
+          <a className="btn btn-ghost btn-lg" href="#projetos">
+            Ver projetos
+            <ArrowDown size={17} strokeWidth={1.75} aria-hidden="true" />
+          </a>
+        </motion.div>
+      </motion.div>
+
+      {/* o monograma de partículas se monta dentro desta caixa */}
+      <div className="stage" aria-hidden="true" />
+    </section>
   )
 }
