@@ -126,8 +126,14 @@ export function Intro() {
         </motion.div>
       </motion.div>
 
-      {/* o monograma de partículas se monta dentro desta caixa */}
-      <div className="stage" aria-hidden="true" />
+      <motion.figure
+        className="hero-photo"
+        initial={{ opacity: 0, clipPath: 'inset(8% 8% 8% 8% round 12px)' }}
+        animate={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 12px)' }}
+        transition={{ duration: 1.1, ease, delay: 0.15 }}
+      >
+        <img src="/hero.webp" alt="Gabriel Oliveira" width={1280} height={853} fetchPriority="high" />
+      </motion.figure>
     </section>
   )
 }
