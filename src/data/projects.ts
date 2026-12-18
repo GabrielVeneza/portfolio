@@ -42,6 +42,18 @@ export const featured: Project[] = [
     repo: 'https://github.com/GabrielVeneza/barbearia',
   },
   {
+    title: 'Pizzaria Fornalha',
+    year: 2026,
+    kind: 'Aplicação web',
+    description:
+      'Cardápio digital: o cliente monta a pizza (tamanho, meio a meio, borda), vê a entrega do bairro e envia o pedido pronto no WhatsApp. O dono pausa sabores, muda preços e cria cupons num painel.',
+    note: 'Pizzaria fictícia, feita como demonstração.',
+    stack: ['React', 'TypeScript', 'Vite'],
+    image: '/projects/cardapio.png',
+    live: 'https://cardapio-gray-nu.vercel.app',
+    repo: 'https://github.com/GabrielVeneza/cardapio-pizzaria',
+  },
+  {
     title: 'Hamburgueria Food Peek',
     year: 2024,
     kind: 'Landing page',
@@ -51,6 +63,9 @@ export const featured: Project[] = [
     live: 'https://hamburguer-landing.vercel.app',
     repo: 'https://github.com/GabrielVeneza/hamburguer-landing',
   },
+]
+
+export const archive: Project[] = [
   {
     title: 'Buscador de CEP',
     year: 2023,
@@ -61,9 +76,6 @@ export const featured: Project[] = [
     live: 'https://buscador-de-cep-five-rho.vercel.app',
     repo: 'https://github.com/GabrielVeneza/buscadordecep',
   },
-]
-
-export const archive: Project[] = [
   {
     title: 'Inventário TI',
     year: 2023,
