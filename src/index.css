@@ -235,6 +235,7 @@ textarea {
   padding-inline: var(--gutter);
 }
 .main {
+  overflow-x: clip; /* nada de rolagem lateral na página */
   position: relative;
   z-index: 1;
 }
@@ -835,6 +836,11 @@ textarea {
   }
   .card .shot {
     perspective: none;
+  }
+  /* sem 3D no carrossel: com preserve-3d os cartões escapam do corte e alargam a página */
+  .card .shot-btn {
+    transform: none;
+    transform-style: flat;
   }
   .gallery-dots {
     display: flex;
