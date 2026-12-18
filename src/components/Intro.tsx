@@ -3,6 +3,7 @@ import { motion, type Variants } from 'motion/react'
 import { ArrowDown, MapPin, Menu, Moon, Sun, X } from 'lucide-react'
 import { profile, whatsappUrl } from '../config'
 import type { Theme } from '../hooks'
+import { HeroDemo } from './HeroDemo'
 import { GithubIcon, InstagramIcon, LinkedinIcon, WhatsappIcon } from './Icons'
 
 export const sections = [
@@ -126,14 +127,17 @@ export function Intro() {
         </motion.div>
       </motion.div>
 
-      <motion.figure
-        className="hero-photo"
-        initial={{ opacity: 0, clipPath: 'inset(8% 8% 8% 8% round 12px)' }}
-        animate={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 12px)' }}
-        transition={{ duration: 1.1, ease, delay: 0.15 }}
-      >
-        <img src="/hero.webp" alt="Gabriel Oliveira" width={1280} height={853} fetchPriority="high" />
-      </motion.figure>
+      <div className="hero-visual">
+        <motion.figure
+          className="hero-photo"
+          initial={{ opacity: 0, clipPath: 'inset(8% 8% 8% 8% round 12px)' }}
+          animate={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 12px)' }}
+          transition={{ duration: 1.1, ease, delay: 0.15 }}
+        >
+          <img src="/hero.webp" alt="Gabriel Oliveira" width={1280} height={853} fetchPriority="high" />
+        </motion.figure>
+        <HeroDemo />
+      </div>
     </section>
   )
 }
