@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { CircleCheck, Mail, Send } from 'lucide-react'
+import { ChevronDown, CircleCheck, Mail, Send } from 'lucide-react'
 import { profile, whatsappUrl } from '../config'
 import { WhatsappIcon } from './Icons'
 
@@ -23,6 +23,8 @@ export function Contact() {
   const [kind, setKind] = useState<Kind>('Site ou landing page')
   const [errors, setErrors] = useState<Errors>({})
   const [status, setStatus] = useState<Status>('idle')
+  // no celular o formulário fica recolhido: o WhatsApp é o caminho principal
+  const [formOpen, setFormOpen] = useState(() => window.matchMedia('(min-width: 900px)').matches)
 
   async function onSubmit(ev: FormEvent<HTMLFormElement>) {
     ev.preventDefault()
@@ -79,7 +81,7 @@ export function Contact() {
     <section id="contato" className="section wrap contact" aria-labelledby="contato-title">
       <div className="contact-intro">
         <h2 id="contato-title" className="contact-lead">
-          Tem um projeto em mente? Vamos conversar.
+          Tem um projeto? Vamos conversar.
         </h2>
         <p className="contact-sub">
           Respondo rápido e mando uma proposta sem compromisso.
@@ -98,7 +100,19 @@ export function Contact() {
         </div>
       </div>
 
-      <form className="form" noValidate onSubmit={onSubmit}>
+      <button
+        type="button"
+        className="form-toggle"
+        aria-expanded={formOpen}
+        aria-controls="contato-form"
+        onClick={() => setFormOpen((o) => !o)}
+      >
+        <Mail size={18} strokeWidth={1.75} aria-hidden="true" />
+        Prefere escrever? Use o formulário
+        <ChevronDown size={18} strokeWidth={1.75} aria-hidden="true" />
+      </button>
+
+      <form id="contato-form" className="form" noValidate onSubmit={onSubmit} hidden={!formOpen}>
         <h3 className="form-title">Prefere escrever? Deixe os detalhes aqui</h3>
         <div className="form-row">
           <div className="field">
@@ -142,7 +156,7 @@ export function Contact() {
 
         <div className="field">
           <label htmlFor="message">
-            Sobre o projeto <span className="hint">(o que é, para quem, e se tem prazo)</span>
+            Sobre o projeto
           </label>
           <textarea
             id="message"

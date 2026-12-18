@@ -261,6 +261,14 @@ Confident and compact, never loud.
 - **Service card:** surface fill, hairline, 8px radius; accent-soft icon tile, title, audience line in text-3, tags, and a closing mono code line above a dashed hairline.
 - **Archive:** a closed `<details>` with a count; rows of mono year, name and short description, each row a link to the repo; name turns accent on hover.
 
+### Section bands
+Serviços and Contato sit on full-bleed `surface` bands (box-shadow + clip-path bleed, `space-block` padding); Projetos and Sobre stay on `bg`. Inside a band, cards, tags, the script card and inputs drop to `bg` so they read as raised.
+
+### Mobile (<768px / <900px)
+- Services become a two-tab segmented control (Sites / Sistemas) showing one card at a time; the icon tile is hidden.
+- The contact form collapses behind a dashed "Prefere escrever? Use o formulário" toggle (<900px); WhatsApp stays the only primary action. The form title is hidden there because the toggle already says it.
+- Project card tags drop to `fs-xs` with tighter padding so they wrap two per line.
+
 ### Inputs / Fields
 - **Style:** surface fill, hairline border, 8px radius, 2.875rem minimum height, text-3 placeholder, accent caret. Labels above in label type, optional hints in text-3.
 - **Focus:** accent border plus the 3px accent-soft halo; no outline.

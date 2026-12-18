@@ -1031,6 +1031,136 @@ textarea {
   }
 }
 
+/* ---------- Faixas: separa as seções ---------- */
+/* Serviços e Contato ganham uma faixa de fundo de ponta a ponta */
+#servicos,
+#contato {
+  position: relative;
+  margin-top: var(--space-section);
+  padding-block: var(--space-block);
+  background: var(--surface);
+  box-shadow: 0 0 0 100vmax var(--surface);
+  clip-path: inset(0 -100vmax);
+}
+#servicos + #sobre {
+  padding-top: var(--space-section);
+}
+#servicos .service,
+#servicos .script,
+#servicos .tags li {
+  background: var(--bg);
+}
+#contato .input {
+  background: var(--bg);
+}
+.footer {
+  margin-top: 0 !important;
+}
+
+/* ---------- Serviços: abas no celular ---------- */
+.service-tabs {
+  display: none;
+}
+@media (max-width: 767px) {
+  .service-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.25rem;
+    margin-bottom: 1rem;
+    padding: 0.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg);
+  }
+  .service-tabs button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--text-2);
+    font-weight: 600;
+    font-size: var(--fs-sm);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .service-tabs button[aria-selected='true'] {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .service:not([data-active]) {
+    display: none;
+  }
+  .service .service-icon {
+    display: none;
+  }
+}
+
+/* ---------- Contato: formulário recolhido no celular ---------- */
+.form[hidden] {
+  display: none;
+}
+.form-toggle {
+  display: none;
+}
+@media (max-width: 899px) {
+  .form-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0 1rem;
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    background: none;
+    color: var(--text);
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+  }
+  .form-toggle svg:last-child {
+    margin-left: auto;
+    color: var(--text-3);
+    transition: transform 0.3s var(--ease-out);
+  }
+  .form-toggle[aria-expanded='true'] svg:last-child {
+    transform: rotate(180deg);
+  }
+  .form .form-title {
+    display: none;
+  }
+  .contact {
+    gap: 1.5rem;
+  }
+  .contact-sub {
+    margin-top: 0.75rem;
+  }
+  .contact-actions {
+    margin-top: 1.5rem;
+  }
+}
+
+/* ---------- Ritmo no celular ---------- */
+@media (max-width: 767px) {
+  .card .tags {
+    gap: 0.3rem;
+  }
+  .card .tags li {
+    padding: 0.2rem 0.55rem;
+    font-size: var(--fs-xs);
+  }
+  .section-head {
+    margin-bottom: 1.5rem;
+  }
+  .steps-title {
+    margin-top: 2rem;
+  }
+}
+
 /* ---------- Contato ---------- */
 .contact {
   display: grid;

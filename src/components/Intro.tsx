@@ -112,8 +112,8 @@ export function Intro() {
           </span>
         </motion.p>
         <motion.p variants={item} className="hero-pitch">
-          Faço sites que levam o cliente direto para o seu WhatsApp e sistemas que organizam o dia a dia
-          do seu negócio. Rápidos, bonitos no celular e fáceis de manter.
+          Sites que levam o cliente direto ao seu WhatsApp e sistemas que organizam o dia a dia do seu
+          negócio.
         </motion.p>
         <motion.div variants={item} className="hero-actions">
           <a className="btn btn-primary btn-lg" href={whatsappUrl()} target="_blank" rel="noreferrer">

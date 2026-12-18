@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { motion } from 'motion/react'
 import { Check, Code2, Store } from 'lucide-react'
 
@@ -28,6 +29,7 @@ const steps = [
 ]
 
 export function Services() {
+  const [tab, setTab] = useState(0)
   return (
     <section id="servicos" className="section wrap" aria-labelledby="servicos-title">
       <header className="section-head">
@@ -35,10 +37,29 @@ export function Services() {
           Serviços
         </h2>
       </header>
+      {/* no celular, um serviço por vez */}
+      <div className="service-tabs" role="tablist" aria-label="Tipo de serviço">
+        {services.map((s, i) => (
+          <button
+            key={s.title}
+            type="button"
+            role="tab"
+            id={`svc-tab-${i}`}
+            aria-selected={tab === i}
+            aria-controls={`svc-${i}`}
+            onClick={() => setTab(i)}
+          >
+            <s.icon size={17} strokeWidth={1.75} aria-hidden="true" />
+            {i === 0 ? 'Sites' : 'Sistemas'}
+          </button>
+        ))}
+      </div>
       <div className="services">
         {services.map((s, i) => (
           <motion.article
             key={s.title}
+            id={`svc-${i}`}
+            data-active={tab === i ? 'true' : undefined}
             className="service"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
