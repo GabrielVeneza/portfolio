@@ -89,7 +89,7 @@ function ProjectDialog({ project, index, onClose }: { project: Project; index: n
 
 const ease = [0.25, 1, 0.5, 1] as const
 
-function Shot({ project, index, isOpen, onOpen, eager }: { project: Project; index: number; isOpen: boolean; onOpen: () => void; eager?: boolean }) {
+function Shot({ project, index, isOpen, morph, onOpen, eager }: { project: Project; index: number; isOpen: boolean; morph: boolean; onOpen: () => void; eager?: boolean }) {
   if (!project.image) return null
   return (
     <motion.figure
@@ -114,7 +114,8 @@ function Shot({ project, index, isOpen, onOpen, eager }: { project: Project; ind
           height={800}
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
-          style={{ viewTransitionName: isOpen ? 'none' : `shot-${index}` }}
+          // só o print clicado participa da transição; com nome, os outros também iriam para a camada da animação e cobririam a janela
+          style={{ viewTransitionName: morph && !isOpen ? `shot-${index}` : 'none' }}
         />
         <span className="shot-glare" aria-hidden="true" />
         <span className="shot-hint" aria-hidden="true">
@@ -155,10 +156,12 @@ const Stack = ({ project }: { project: Project }) => (
 
 export function Projects() {
   const [open, setOpen] = useState<number | null>(null)
+  const [morph, setMorph] = useState<number | null>(null)
   const lastTrigger = useRef<HTMLElement | null>(null)
 
   const openAt = (i: number) => {
     lastTrigger.current = document.activeElement as HTMLElement
+    flushSync(() => setMorph(i))
     withTransition(() => setOpen(i))
   }
   const close = () => {
@@ -179,7 +182,7 @@ export function Projects() {
       </header>
 
       <article className="case">
-        <Shot project={lead} index={0} isOpen={open === 0} onOpen={() => openAt(0)} eager />
+        <Shot project={lead} index={0} isOpen={open === 0} morph={morph === 0} onOpen={() => openAt(0)} eager />
         <div className="case-body">
           <div>
             <h3 className="case-title">{lead.title}</h3>
@@ -209,7 +212,7 @@ export function Projects() {
       <ul className="project-grid">
         {rest.map((p, i) => (
           <li key={p.title} className="project">
-            <Shot project={p} index={i + 1} isOpen={open === i + 1} onOpen={() => openAt(i + 1)} />
+            <Shot project={p} index={i + 1} isOpen={open === i + 1} morph={morph === i + 1} onOpen={() => openAt(i + 1)} />
             <h3 className="project-title">{p.title}</h3>
             <p className="project-meta">
               {p.kind} <span className="mono">{p.year}</span>
