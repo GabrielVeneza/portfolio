@@ -48,6 +48,26 @@ export const featured: Project[] = [
     repo: 'https://github.com/GabrielVeneza/barbearia',
   },
   {
+    title: 'Alinho Ortodontia',
+    tagline: 'Landing de clínica com agenda no WhatsApp',
+    tags: ['Odontograma animado', 'Agendamento por horário', 'Comparador de aparelhos'],
+    year: 2026,
+    kind: 'Landing page',
+    description:
+      'Landing de clínica de ortodontia: os dentes se alinham na tela enquanto o paciente simula o tratamento mês a mês. Ele compara os aparelhos, escolhe dia e horário e a mensagem de agendamento chega pronta no WhatsApp da clínica.',
+    highlights: [
+      'Odontograma animado que mostra o tratamento acontecendo',
+      'Agendamento com tratamento, dia e horário livres',
+      'Comparação dos aparelhos e respostas para as dúvidas de sempre',
+      'Barra de agendamento fixa no celular',
+    ],
+    note: 'Clínica fictícia, feita como demonstração.',
+    stack: ['React', 'TypeScript', 'Vite'],
+    image: '/projects/alinho.webp',
+    live: 'https://landing-odonto-gamma.vercel.app',
+    repo: 'https://github.com/GabrielVeneza/alinho-ortodontia',
+  },
+  {
     title: 'Pizzaria Fornalha',
     tagline: 'Cardápio digital com pedido no WhatsApp',
     tags: ['Meio a meio e bordas', 'Entrega por bairro', 'Painel do dono'],
@@ -61,6 +81,9 @@ export const featured: Project[] = [
     live: 'https://cardapio-gray-nu.vercel.app',
     repo: 'https://github.com/GabrielVeneza/cardapio-pizzaria',
   },
+]
+
+export const archive: Project[] = [
   {
     title: 'Hamburgueria Food Peek',
     tagline: 'Landing page com pedido no WhatsApp',
@@ -73,9 +96,6 @@ export const featured: Project[] = [
     live: 'https://hamburguer-landing.vercel.app',
     repo: 'https://github.com/GabrielVeneza/hamburguer-landing',
   },
-]
-
-export const archive: Project[] = [
   {
     title: 'Buscador de CEP',
     year: 2023,
