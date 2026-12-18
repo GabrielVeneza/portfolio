@@ -188,6 +188,13 @@ export function Projects() {
             <div className="card-body">
               <h3 className="card-title">{p.title}</h3>
               <p className="card-tagline">{p.tagline ?? p.kind}</p>
+              {p.live && (
+                <a className="card-url mono" href={p.live} target="_blank" rel="noreferrer">
+                  <span className="card-url-dot" aria-hidden="true" />
+                  {new URL(p.live).host}
+                  <span className="sr-only"> (abre o site em nova aba)</span>
+                </a>
+              )}
               {p.tags && (
                 <ul className="tags" aria-label="Destaques">
                   {p.tags.map((t) => (

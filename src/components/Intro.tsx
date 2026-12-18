@@ -130,8 +130,8 @@ export function Intro() {
       <div className="hero-visual">
         <motion.figure
           className="hero-photo"
-          initial={{ opacity: 0, clipPath: 'inset(8% 8% 8% 8% round 12px)' }}
-          animate={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 12px)' }}
+          initial={{ opacity: 0, clipPath: 'inset(8% 8% 8% 8% round 8px)' }}
+          animate={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 8px)' }}
           transition={{ duration: 1.1, ease, delay: 0.15 }}
         >
           <img src="/hero.webp" alt="Gabriel Oliveira" width={1280} height={853} fetchPriority="high" />

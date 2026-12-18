@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { Code2, Eye, FileText, MessageCircle, Rocket, Store } from 'lucide-react'
+import { Check, Code2, Store } from 'lucide-react'
 
 const ease = [0.25, 1, 0.5, 1] as const
 
@@ -9,20 +9,22 @@ const services = [
     title: 'Sites e landing pages',
     for: 'Lojas, restaurantes, clínicas, salões e autônomos',
     items: ['Feito sob medida', 'Botão de WhatsApp', 'Rápido e no Google', 'No seu domínio'],
+    code: "site.publicar('seunegocio.com.br')",
   },
   {
     icon: Code2,
     title: 'Sistemas e aplicações web',
     for: 'Startups e equipes',
     items: ['Painéis e dashboards', 'Login e áreas restritas', 'Integração com APIs', 'React · Next.js · TypeScript'],
+    code: 'sistema.conectar(api, equipe)',
   },
 ]
 
 const steps = [
-  { icon: MessageCircle, title: 'Conversa', body: 'Sem compromisso' },
-  { icon: FileText, title: 'Proposta', body: 'Escopo, prazo e valor por escrito' },
-  { icon: Eye, title: 'Prévia', body: 'Você acompanha por um link' },
-  { icon: Rocket, title: 'No ar', body: 'Publicado, e eu ensino a atualizar' },
+  { fn: 'conversa()', body: 'Você conta o que precisa, sem compromisso' },
+  { fn: 'proposta()', body: 'Escopo, prazo e valor por escrito' },
+  { fn: 'previa()', body: 'Você acompanha tudo por um link' },
+  { fn: 'publicar()', body: 'No ar, e eu ensino a atualizar' },
 ]
 
 export function Services() {
@@ -53,23 +55,40 @@ export function Services() {
                 <li key={it}>{it}</li>
               ))}
             </ul>
+            <p className="service-code mono" aria-hidden="true">
+              <span className="prompt">›</span> {s.code}
+            </p>
           </motion.article>
         ))}
       </div>
 
       <h3 className="steps-title">Como funciona</h3>
-      <ol className="steps">
-        {steps.map((s, i) => (
-          <li key={s.title} className="step">
-            <span className="step-icon" aria-hidden="true">
-              <s.icon size={20} strokeWidth={1.75} />
-              <span className="step-n mono">{i + 1}</span>
+      <motion.ol
+        className="script"
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.4 }}
+        variants={{ hidden: {}, show: { transition: { staggerChildren: 0.35 } } }}
+      >
+        {steps.map((s) => (
+          <motion.li
+            key={s.fn}
+            className="script-line"
+            variants={{
+              hidden: { opacity: 0, y: 6, filter: 'blur(3px)' },
+              show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.55, ease } },
+            }}
+          >
+            <span className="script-fn mono">
+              <span className="prompt" aria-hidden="true">›</span> {s.fn}
             </span>
-            <h4>{s.title}</h4>
-            <p>{s.body}</p>
-          </li>
+            <span className="script-out">
+              <Check size={15} strokeWidth={2.5} aria-hidden="true" />
+              {s.body}
+            </span>
+          </motion.li>
         ))}
-      </ol>
+      </motion.ol>
     </section>
   )
 }

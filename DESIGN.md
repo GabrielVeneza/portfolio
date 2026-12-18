@@ -256,10 +256,10 @@ Confident and compact, never loud.
 - **Choice chips:** pill, hairline border, label type in text-2; hover brightens border and text; selected takes the accent border and accent-soft fill.
 
 ### Cards / Containers
-- **Project item:** screenshot frame (16:10, 8px radius, hairline, surface-2 fill, image anchored top) over title, meta (kind + mono year), an outcome sentence and two text links: "Ver o site no ar" (accent underline) and "Código" (quiet). Projects are described by what they do for the business, not by stack.
-- **Service cells:** ground-filled cells inside the hairline grid, 1.75rem by 1.5rem padding, checklist with muted check icons.
+- **Project card:** screenshot frame (16:10, 8px radius, hairline, surface-2 fill, image anchored top) over title, a one-line tagline in text-2, the live host in mono with a green "no ar" dot (links to the site), and 2–3 pill tags. The whole screenshot opens the lightbox, which holds the full description, highlights, stack, demo note and the "Abrir site" / "Código" buttons. From 768px the first project spans both columns (image left, text right); below 768px the cards become a horizontal scroll-snap carousel (86% width, next card peeking) with accent pill dots.
+- **Tags:** pill, hairline border, surface fill, label type in text-2. Used for project highlights, service deliverables and the About stack. Prefer tags over sentences.
+- **Service card:** surface fill, hairline, 8px radius; accent-soft icon tile, title, audience line in text-3, tags, and a closing mono code line above a dashed hairline.
 - **Archive:** a closed `<details>` with a count; rows of mono year, name and short description, each row a link to the repo; name turns accent on hover.
-- **Steps:** hairline top rule, accent mono number, lead-size title, label-size body.
 
 ### Inputs / Fields
 - **Style:** surface fill, hairline border, 8px radius, 2.875rem minimum height, text-3 placeholder, accent caret. Labels above in label type, optional hints in text-3.
@@ -274,11 +274,15 @@ Confident and compact, never loud.
 ### Spotlight
 A fixed, pointer-events-none radial gradient that follows the cursor across the page at 7-8% accent tint, fading in over 600ms. The system's quiet atmosphere; keep it this faint.
 
-### Particle monogram (signature)
-A fixed full-viewport canvas (`.particles`, Canvas 2D) whose particles assemble into `GO` (Geist 700) inside the hero's `.stage` box and scroll away with it. The stage exists from 900px; without it (mobile) only the ambient motes draw. Particles flee the pointer (radius 110px desktop / 70px touch) and spring back (k 0.045, damping 0.8); morphs sweep left-to-right with a staggered start. About 16% of particles are `accent`, the rest `text-3`; 26–60 faint ambient motes drift across the viewport. Budgets: 1300 particles desktop, 520 touch/small, DPR capped at 2 / 1.5; the loop stops when the tab is hidden; under reduced motion a static glyph is drawn per section. This is the page's single "wow" moment: do not add competing animated backgrounds.
+### Hero photo
+Owner's portrait (`/hero.webp`): 4:5 on the right from 900px, 16:10 above the name on mobile; 8px radius, hairline. Opens with a clip-path inset reveal. The particle canvas keeps only its ambient motes (no `.stage`, so no monogram).
+
+### Code card (signature)
+"Código vira produto": a `bg` card with hairline, 8px radius and the page's one soft offset shadow. A mono line with an accent `›` prompt is typed (34ms per character, accent block caret), then a dashed hairline and the result it produces: accent-soft icon tile, title in text, detail in text-2, optional accent mini bars. It cycles agenda → pedido → painel (3.2s hold), pauses when the tab is hidden, and shows the first example statically under reduced motion. It overlaps the photo's left edge on desktop and sits under the photo (overlapping its bottom edge) on mobile.
+The same grammar carries the rest of the page: the `›` mono prompt, dashed hairline dividers and check-in-accent outputs. "Como funciona" is a script card of four `fn()` lines with their results, revealed in sequence on view; services end in a mono code line; project cards show their live host in mono. Use it only where the code line says something true about the deliverable; never as decoration or as a label above a heading.
 
 ### Project screenshot (3D + lightbox)
-The screenshot is a button. On fine pointers it tilts toward the cursor (max ±5° Y, ±4° X, 1000px perspective) with a soft white glare following the pointer and an "Ampliar" pill. Click/tap opens a native `<dialog>` lightbox; the image morphs from card to lightbox with a View Transition (`view-transition-name: shot-<index>`, 550ms ease-out-quart), falling back to an instant open where unsupported or under reduced motion. Escape, the close button or a backdrop click close it, and focus returns to the trigger.
+The screenshot is a button. On fine pointers it tilts toward the cursor (max ±5° Y, ±4° X, 1000px perspective) with a soft white glare following the pointer and a "Ver detalhes" pill. Click/tap opens a native `<dialog>` lightbox; the image morphs from card to lightbox with a View Transition (`view-transition-name: shot-<index>`, 550ms ease-out-quart), falling back to an instant open where unsupported or under reduced motion. Escape, the close button or a backdrop click close it, and focus returns to the trigger.
 
 ## Do's and Don'ts
 
@@ -291,7 +295,7 @@ The screenshot is a button. On fine pointers it tilts toward the cursor (max ±5
 - **Do** tune light mode values separately (copper accent, darker text-3) rather than inverting dark.
 
 ### Don't:
-- **Don't** add box-shadows to cards, buttons or images; the input focus halo is the only shadow.
+- **Don't** add box-shadows to cards, buttons or images; the only shadows are the input focus halo and the hero code card.
 - **Don't** use neon glow, gradient blobs, glass cards or translucent sticky bars; backdrop blur is only for the lightbox scrim.
 - **Don't** set headings, buttons or labels in Geist Mono, and don't use uppercase tracked labels.
 - **Don't** introduce a second accent hue; red exists only for form errors.

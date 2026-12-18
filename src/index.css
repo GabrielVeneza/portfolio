@@ -440,7 +440,7 @@ textarea {
   overflow: hidden;
   aspect-ratio: 16 / 10;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: var(--surface-2);
 }
 .hero-photo img {
@@ -473,7 +473,7 @@ textarea {
   width: min(19rem, calc(100% - 1.5rem));
   padding: 0.8rem 0.9rem 0.85rem;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius);
   background: var(--bg);
   box-shadow: 0 18px 40px -18px oklch(0 0 0 / 0.6);
   color: var(--text-2);
@@ -792,6 +792,27 @@ textarea {
 .card .tags {
   margin-top: 0.4rem;
 }
+.card-url {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-self: start;
+  min-height: 2rem;
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+  text-decoration: none;
+}
+.card-url:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.card-url-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: oklch(0.75 0.15 150);
+}
 /* celular: carrossel com o próximo cartão aparecendo */
 @media (max-width: 767px) {
   .gallery {
@@ -891,65 +912,63 @@ textarea {
 .service .tags li {
   background: var(--bg);
 }
+.service-code {
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--line);
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .steps-title {
   margin-top: var(--space-block);
   font-size: var(--fs-xl);
   letter-spacing: -0.03em;
 }
-.steps {
+/* "Como funciona" no mesmo cartão de código da apresentação */
+.script {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.75rem 1rem;
+  max-width: 44rem;
   margin-top: 1.5rem;
-  padding: 0;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
   list-style: none;
 }
-@media (min-width: 900px) {
-  .steps {
-    grid-template-columns: repeat(4, 1fr);
+.script-line {
+  display: grid;
+  gap: 0.3rem 1.5rem;
+  padding: 0.9rem 0;
+}
+.script-line + .script-line {
+  border-top: 1px dashed var(--line);
+}
+@media (min-width: 640px) {
+  .script-line {
+    grid-template-columns: 9.5rem 1fr;
+    align-items: center;
   }
 }
-.step {
-  display: grid;
-  align-content: start;
-  gap: 0.35rem;
-}
-.step-icon {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  margin-bottom: 0.5rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
+.script-fn {
   color: var(--text);
-}
-.step-n {
-  position: absolute;
-  top: -0.35rem;
-  right: -0.45rem;
-  display: grid;
-  place-items: center;
-  width: 1.3rem;
-  height: 1.3rem;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-}
-.step h4 {
-  margin: 0;
-  color: var(--text);
-  font-size: var(--fs-lg);
-  font-weight: 650;
-  letter-spacing: -0.015em;
-}
-.step p {
-  color: var(--text-2);
   font-size: var(--fs-sm);
-  line-height: 1.5;
+}
+.script-out {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  color: var(--text-2);
+}
+.script-out svg {
+  flex: none;
+  margin-top: 0.3rem;
+  color: var(--accent);
+}
+.prompt {
+  color: var(--accent);
 }
 
 /* ---------- Sobre ---------- */
