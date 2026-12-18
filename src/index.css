@@ -1605,6 +1605,7 @@ fieldset.field {
   background: var(--bg);
   color: var(--text-2);
   overflow: auto;
+  overscroll-behavior: contain; /* rolar até o fim da janela não passa para a página */
 }
 .lightbox::backdrop {
   background: oklch(0.1 0.01 260 / 0.78);

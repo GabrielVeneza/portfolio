@@ -37,6 +37,16 @@ function ProjectDialog({ project, index, onClose }: { project: Project; index: n
   useLayoutEffect(() => {
     const d = ref.current
     if (d && !d.open) d.showModal()
+    // trava a rolagem da página atrás enquanto a janela está aberta
+    const root = document.documentElement
+    const gap = window.innerWidth - root.clientWidth
+    const prev = { overflow: root.style.overflow, pad: root.style.paddingRight }
+    root.style.overflow = 'hidden'
+    if (gap > 0) root.style.paddingRight = `${gap}px` // sem pulo quando a barra de rolagem some
+    return () => {
+      root.style.overflow = prev.overflow
+      root.style.paddingRight = prev.pad
+    }
   }, [])
   return (
     <dialog
