@@ -62,7 +62,25 @@ function ProjectDialog({ project, index, onClose }: { project: Project; index: n
         <div className="lightbox-bar">
           <div>
             <h3 id="lightbox-title">{project.title}</h3>
-            <p>{project.description}</p>
+            <p className="project-meta">
+              {project.kind} <span className="mono">{project.year}</span>
+            </p>
+            <p className="lightbox-desc">{project.description}</p>
+            {project.highlights && (
+              <ul className="checks lightbox-checks">
+                {project.highlights.map((h) => (
+                  <li key={h}>
+                    <Check size={16} strokeWidth={2.25} aria-hidden="true" />
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className="project-stack">
+              <span className="sr-only">Feito com: </span>
+              {project.stack.join(' · ')}
+              {project.note && <> · {project.note}</>}
+            </p>
           </div>
           <div className="lightbox-actions">
             {project.live && (
@@ -105,7 +123,7 @@ function Shot({ project, index, isOpen, morph, onOpen, eager }: { project: Proje
         onClick={onOpen}
         onPointerMove={tilt}
         onPointerLeave={untilt}
-        aria-label={`Ampliar a tela de ${project.title}`}
+        aria-label={`${project.title}: ver detalhes`}
       >
         <img
           src={project.image}
@@ -120,39 +138,12 @@ function Shot({ project, index, isOpen, morph, onOpen, eager }: { project: Proje
         <span className="shot-glare" aria-hidden="true" />
         <span className="shot-hint" aria-hidden="true">
           <Maximize2 size={14} strokeWidth={2} />
-          Ampliar
+          Ver detalhes
         </span>
       </button>
     </motion.figure>
   )
 }
-
-function Links({ project }: { project: Project }) {
-  return (
-    <p className="project-links">
-      {project.live && (
-        <a className="link" href={project.live} target="_blank" rel="noreferrer">
-          Ver o site no ar
-          <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
-          <span className="sr-only"> de {project.title} (abre em nova aba)</span>
-        </a>
-      )}
-      {project.repo && (
-        <a className="link link-quiet" href={project.repo} target="_blank" rel="noreferrer">
-          Código
-          <span className="sr-only"> de {project.title} no GitHub (abre em nova aba)</span>
-        </a>
-      )}
-    </p>
-  )
-}
-
-const Stack = ({ project }: { project: Project }) => (
-  <p className="project-stack">
-    <span className="sr-only">Feito com: </span>
-    {project.stack.join(' · ')}
-  </p>
-)
 
 export function Projects() {
   const [open, setOpen] = useState<number | null>(null)
@@ -169,59 +160,50 @@ export function Projects() {
     lastTrigger.current?.focus({ preventScroll: true })
   }
 
-  const [lead, ...rest] = featured
+  const railRef = useRef<HTMLUListElement>(null)
+  const [slide, setSlide] = useState(0)
+  const onRailScroll = () => {
+    const el = railRef.current
+    if (!el || el.scrollWidth <= el.clientWidth) return
+    const card = el.firstElementChild as HTMLElement | null
+    if (card) setSlide(Math.round(el.scrollLeft / (card.offsetWidth + 16)))
+  }
   const others = archive.filter((p) => !p.study).sort((a, b) => b.year - a.year)
 
   return (
     <section id="projetos" className="section wrap" aria-labelledby="projetos-title">
-      <header className="section-head">
+      <header className="section-head section-head-row">
         <h2 id="projetos-title" className="section-title">
           Projetos
         </h2>
-        <p className="section-sub">Sites e sistemas publicados, que você pode abrir e testar agora.</p>
+        <p className="gallery-hint" aria-hidden="true">
+          Toque para ver detalhes
+        </p>
       </header>
 
-      <article className="case">
-        <Shot project={lead} index={0} isOpen={open === 0} morph={morph === 0} onOpen={() => openAt(0)} eager />
-        <div className="case-body">
-          <div>
-            <h3 className="case-title">{lead.title}</h3>
-            <p className="project-meta">
-              {lead.kind} <span className="mono">{lead.year}</span>
-            </p>
-            <p className="case-desc">{lead.description}</p>
-            <Links project={lead} />
-          </div>
-          <div>
-            {lead.highlights && (
-              <ul className="checks">
-                {lead.highlights.map((h) => (
-                  <li key={h}>
-                    <Check size={16} strokeWidth={2.25} aria-hidden="true" />
-                    {h}
-                  </li>
-                ))}
-              </ul>
-            )}
-            {lead.note && <p className="case-note">{lead.note}</p>}
-            <Stack project={lead} />
-          </div>
-        </div>
-      </article>
-
-      <ul className="project-grid">
-        {rest.map((p, i) => (
-          <li key={p.title} className="project">
-            <Shot project={p} index={i + 1} isOpen={open === i + 1} morph={morph === i + 1} onOpen={() => openAt(i + 1)} />
-            <h3 className="project-title">{p.title}</h3>
-            <p className="project-meta">
-              {p.kind} <span className="mono">{p.year}</span>
-            </p>
-            <p className="project-desc">{p.description}</p>
-            <Links project={p} />
+      <ul className="gallery" ref={railRef} onScroll={onRailScroll}>
+        {featured.map((p, i) => (
+          <li key={p.title} className={`card${i === 0 ? ' card-lead' : ''}`}>
+            <Shot project={p} index={i} isOpen={open === i} morph={morph === i} onOpen={() => openAt(i)} eager={i === 0} />
+            <div className="card-body">
+              <h3 className="card-title">{p.title}</h3>
+              <p className="card-tagline">{p.tagline ?? p.kind}</p>
+              {p.tags && (
+                <ul className="tags" aria-label="Destaques">
+                  {p.tags.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
           </li>
         ))}
       </ul>
+      <div className="gallery-dots" aria-hidden="true">
+        {featured.map((p, i) => (
+          <span key={p.title} data-on={i === slide ? 'true' : undefined} />
+        ))}
+      </div>
 
       {open !== null && <ProjectDialog project={featured[open]} index={open} onClose={close} />}
 

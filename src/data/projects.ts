@@ -7,8 +7,12 @@ export type Project = {
   title: string
   year: number
   kind: 'Site' | 'Landing page' | 'Sistema web' | 'Aplicação web' | 'Ferramenta'
-  /** uma frase sobre o resultado, na língua de quem contrata */
+  /** uma frase sobre o resultado, na língua de quem contrata (aparece ao ampliar) */
   description: string
+  /** destaques: linha curta que aparece no cartão (até ~7 palavras) */
+  tagline?: string
+  /** destaques: 2 ou 3 etiquetas do que o projeto faz */
+  tags?: string[]
   stack: string[]
   image?: string
   live?: string
@@ -25,6 +29,8 @@ export type Project = {
 export const featured: Project[] = [
   {
     title: 'Barbearia Seu Zé',
+    tagline: 'Agendamento online e painel do barbeiro',
+    tags: ['Agenda online', 'Confirmação no WhatsApp', 'Painel de faturamento'],
     year: 2026,
     kind: 'Sistema web',
     description:
@@ -43,6 +49,8 @@ export const featured: Project[] = [
   },
   {
     title: 'Pizzaria Fornalha',
+    tagline: 'Cardápio digital com pedido no WhatsApp',
+    tags: ['Meio a meio e bordas', 'Entrega por bairro', 'Painel do dono'],
     year: 2026,
     kind: 'Aplicação web',
     description:
@@ -55,6 +63,8 @@ export const featured: Project[] = [
   },
   {
     title: 'Hamburgueria Food Peek',
+    tagline: 'Landing page com pedido no WhatsApp',
+    tags: ['Cardápio', 'Pedido no WhatsApp', '100% celular'],
     year: 2024,
     kind: 'Landing page',
     description: 'Página de hamburgueria que mostra o cardápio e leva o cliente direto para o pedido no WhatsApp.',

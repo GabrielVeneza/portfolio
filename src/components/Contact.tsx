@@ -78,13 +78,11 @@ export function Contact() {
   return (
     <section id="contato" className="section wrap contact" aria-labelledby="contato-title">
       <div className="contact-intro">
-        <img className="contact-avatar" src="/gabriel.webp" alt="" width={64} height={64} loading="lazy" />
         <h2 id="contato-title" className="contact-lead">
           Tem um projeto em mente? Vamos conversar.
         </h2>
         <p className="contact-sub">
-          Me conte o que você precisa. Eu respondo, tiro as dúvidas e mando uma proposta com escopo, prazo
-          e valor, sem compromisso.
+          Respondo rápido e mando uma proposta sem compromisso.
         </p>
         <div className="contact-actions">
           <a className="btn btn-primary btn-lg" href={whatsappUrl()} target="_blank" rel="noreferrer">

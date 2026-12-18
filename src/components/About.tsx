@@ -1,3 +1,5 @@
+const skills = ['React', 'Next.js', 'TypeScript', 'Node.js', 'APIs', 'TI e infraestrutura']
+
 export function About() {
   return (
     <section id="sobre" className="section wrap" aria-labelledby="sobre-title">
@@ -9,23 +11,15 @@ export function About() {
           <h2 id="sobre-title" className="section-title">
             Sobre
           </h2>
-          <div className="prose">
-            <p className="prose-lead">
-              Sou o Gabriel, desenvolvedor web no Rio de Janeiro. Gosto de conversar direto com quem vai usar
-              o que eu construo, explicar as coisas sem &ldquo;tecniquês&rdquo; e entregar algo que você consiga
-              manter depois.
-            </p>
-            <p>
-              Comecei com HTML, CSS e JavaScript e hoje trabalho principalmente com React, Next.js e
-              TypeScript, construindo desde landing pages até sistemas com login, painéis e integração com
-              APIs.
-            </p>
-            <p>
-              Também vivo o dia a dia de TI e infraestrutura: já fiz painéis de inventário de equipamentos e
-              de monitoramento de rede. Isso me ajuda a criar ferramentas que resolvem problemas reais, e não
-              só telas bonitas.
-            </p>
-          </div>
+          <p className="prose-lead">
+            Sou o Gabriel, desenvolvedor web no Rio. Explico sem &ldquo;tecniquês&rdquo; e entrego algo que você
+            consegue manter. Também trabalho com TI e infraestrutura, então faço ferramentas para problemas reais.
+          </p>
+          <ul className="tags about-tags" aria-label="Tecnologias">
+            {skills.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
