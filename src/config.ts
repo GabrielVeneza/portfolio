@@ -7,13 +7,13 @@ export const profile = {
   city: 'Rio de Janeiro, RJ',
 
   /**
-   * TODO: seu WhatsApp só com números, com DDI e DDD. Ex.: 5521912345678
-   * Enquanto estiver vazio, o botão abre o WhatsApp para o visitante escolher o contato.
+   * WhatsApp só com números, com DDI e DDD. Ex.: 5521912345678
+   * Vazio = o botão abre o WhatsApp para o visitante escolher o contato.
    */
-  whatsapp: '',
+  whatsapp: '5521983533785',
 
-  /** TODO: e-mail público de contato. Vazio = o formulário envia pelo WhatsApp. */
-  email: '',
+  /** E-mail público de contato. Vazio = o formulário envia pelo WhatsApp. */
+  email: 'gabrielvicenoliveira@gmail.com',
 
   /**
    * Opcional: ID de um formulário do Formspree (https://formspree.io), ex.: 'xyzabcd'.
