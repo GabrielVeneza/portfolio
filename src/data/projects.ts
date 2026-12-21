@@ -97,7 +97,7 @@ export const featured: Project[] = [
       'Cardápio digital: o cliente monta a pizza (tamanho, meio a meio, borda), vê a entrega do bairro e envia o pedido pronto no WhatsApp. O dono pausa sabores, muda preços e cria cupons num painel.',
     note: 'Pizzaria fictícia, feita como demonstração.',
     stack: ['React', 'TypeScript', 'Vite'],
-    image: '/projects/cardapio.png',
+    image: '/projects/cardapio.webp',
     live: 'https://cardapio-gray-nu.vercel.app',
     repo: 'https://github.com/GabrielVeneza/cardapio-pizzaria',
   },
