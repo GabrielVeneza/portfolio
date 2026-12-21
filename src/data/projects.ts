@@ -81,6 +81,25 @@ export const featured: Project[] = [
     live: 'https://cardapio-gray-nu.vercel.app',
     repo: 'https://github.com/GabrielVeneza/cardapio-pizzaria',
   },
+  {
+    title: 'TreinoCerto',
+    tagline: 'App de treino com login e histórico de cargas',
+    tags: ['Instala no celular', 'Funciona sem internet', 'Evolução de carga'],
+    year: 2026,
+    kind: 'Aplicação web',
+    description:
+      'App de academia para usar no celular: mostra o treino do dia, marca cada série feita, controla o descanso com cronômetro e guarda a carga de cada exercício para ver a evolução semana a semana. Cada pessoa tem a sua conta e o seu plano, que pode editar.',
+    highlights: [
+      'Treino do dia com progresso e sequência da semana',
+      'Registro série a série, com cronômetro de descanso',
+      'Histórico com a diferença de carga em relação ao último treino',
+      'Instala como app e continua registrando sem internet',
+    ],
+    note: 'Pede uma conta para entrar. O print usa dados de exemplo.',
+    stack: ['React', 'Vite', 'Supabase', 'Framer Motion'],
+    image: '/projects/treinocerto.webp',
+    live: 'https://treino-certo-azure.vercel.app',
+  },
 ]
 
 export const archive: Project[] = [

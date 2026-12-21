@@ -193,7 +193,11 @@ export function Projects() {
 
       <ul className="gallery" ref={railRef} onScroll={onRailScroll}>
         {featured.map((p, i) => (
-          <li key={p.title} className={`card${i === 0 ? ' card-lead' : ''}`}>
+          // o último, se ficaria sozinho na linha das duas colunas, ocupa a largura toda como o primeiro
+          <li
+            key={p.title}
+            className={`card${i === 0 || (i === featured.length - 1 && i % 2 === 1) ? ' card-lead' : ''}`}
+          >
             <Shot project={p} index={i} isOpen={open === i} morph={morph === i} onOpen={() => openAt(i)} eager={i === 0} />
             <div className="card-body">
               <h3 className="card-title">{p.title}</h3>
