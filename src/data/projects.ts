@@ -48,6 +48,26 @@ export const featured: Project[] = [
     repo: 'https://github.com/GabrielVeneza/barbearia',
   },
   {
+    title: 'Bigode Banho e Tosa',
+    tagline: 'Banho e tosa com agenda pelo porte do bicho',
+    tags: ['Preço pelo porte', 'Lembrete de vacina', 'Painel da loja'],
+    year: 2026,
+    kind: 'Sistema web',
+    description:
+      'O tutor marca o banho pelo celular: o preço, o tempo e os horários livres saem do porte do cão ou do pelo do gato, e a confirmação chega pronta no WhatsApp. No painel, a loja acompanha cada bicho do banho à entrega, guarda a ficha com vacinas e observações e avisa o tutor quando a vacina vence ou é hora de voltar.',
+    highlights: [
+      'Agendamento pelo porte, com horário próprio para gatos',
+      'Confirmação e lembretes prontos no WhatsApp',
+      'Agenda por tosador com as etapas banho, secagem e pronto',
+      'Ficha de cada pet com vacinas, observações e últimos banhos',
+    ],
+    note: 'Pet shop fictício, feito como demonstração.',
+    stack: ['React', 'TypeScript', 'Vite'],
+    image: '/projects/bigode.webp',
+    live: 'https://bigode-banho-e-tosa.vercel.app',
+    repo: 'https://github.com/GabrielVeneza/bigode-banho-e-tosa',
+  },
+  {
     title: 'Alinho Ortodontia',
     tagline: 'Landing de clínica com agenda no WhatsApp',
     tags: ['Odontograma animado', 'Agendamento por horário', 'Comparador de aparelhos'],
