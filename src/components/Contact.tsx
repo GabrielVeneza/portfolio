@@ -131,7 +131,7 @@ export function Contact() {
               name="reply"
               className="input"
               autoComplete="email"
-              placeholder="voce@email.com ou (21) 9…"
+              placeholder="voce@email.com"
               {...errorProps('reply')}
             />
             {errors.reply && (

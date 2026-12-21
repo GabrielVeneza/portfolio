@@ -876,9 +876,14 @@ textarea {
 }
 
 /* ---------- Serviços ---------- */
+/* um só respiro interno para os cartões e o "Como funciona": o conteúdo de todos começa na mesma linha */
+#servicos {
+  --svc-pad: clamp(1.5rem, 3vw, 2.25rem);
+  --svc-gap: 1rem;
+}
 .services {
   display: grid;
-  gap: 1rem;
+  gap: var(--svc-gap);
 }
 @media (min-width: 768px) {
   .services {
@@ -889,7 +894,7 @@ textarea {
   display: grid;
   align-content: start;
   gap: 0.5rem;
-  padding: clamp(1.5rem, 3vw, 2.25rem);
+  padding: var(--svc-pad);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
@@ -936,9 +941,8 @@ textarea {
 /* "Como funciona" no mesmo cartão de código da apresentação */
 .script {
   display: grid;
-  max-width: 44rem;
   margin-top: 1.5rem;
-  padding: 0.5rem 1.25rem;
+  padding: 0.5rem var(--svc-pad);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
@@ -956,6 +960,13 @@ textarea {
   .script-line {
     grid-template-columns: 9.5rem 1fr;
     align-items: center;
+  }
+}
+/* com os cartões lado a lado, a resposta de cada passo começa na mesma coluna do conteúdo do segundo cartão */
+@media (min-width: 768px) {
+  .script-line {
+    grid-template-columns: 1fr 1fr;
+    column-gap: calc(var(--svc-gap) + 2 * var(--svc-pad) + 2px); /* 2px: bordas dos cartões */
   }
 }
 .script-fn {
