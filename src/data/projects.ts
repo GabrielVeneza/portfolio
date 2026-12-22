@@ -61,9 +61,10 @@ export const featured: Project[] = [
       'Calculadora de retorno e aluguel estimado para investidores',
       'Painel /admin para cores, textos, usuários e a IA do chat',
     ],
-    note: 'Projeto para cliente, ainda não publicado. Os imóveis do site são exemplos.',
+    note: 'Projeto para cliente, em versão de prévia. Os imóveis do site são exemplos.',
     stack: ['Next.js', 'TypeScript', 'Leaflet', 'IA'],
     image: '/projects/amais.webp',
+    live: 'https://amais-boutique.vercel.app',
   },
   {
     title: 'Bigode Banho e Tosa',
