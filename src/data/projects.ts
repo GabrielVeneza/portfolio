@@ -48,6 +48,24 @@ export const featured: Project[] = [
     repo: 'https://github.com/GabrielVeneza/barbearia',
   },
   {
+    title: 'A+ Boutique Imobiliária',
+    tagline: 'Site de imobiliária com busca e assistente de IA',
+    tags: ['Busca em linguagem natural', 'Mapa dos imóveis', 'Retorno para investidor'],
+    year: 2026,
+    kind: 'Site',
+    description:
+      'Site de uma imobiliária de alto padrão no Rio, com lançamentos, prontos e aluguel. O visitante descreve o que procura do seu jeito, vê os imóveis no mapa com preço e bairro sempre à mostra e, se for investir, calcula o aluguel e o retorno estimados. A Ana, assistente com IA, responde sobre os imóveis e leva a conversa até um corretor.',
+    highlights: [
+      'Busca por bairro, quartos, preço ou frase livre, com filtros e mapa',
+      'Assistente Ana: chat com IA que conhece o catálogo inteiro',
+      'Calculadora de retorno e aluguel estimado para investidores',
+      'Painel /admin para cores, textos, usuários e a IA do chat',
+    ],
+    note: 'Projeto para cliente, ainda não publicado. Os imóveis do site são exemplos.',
+    stack: ['Next.js', 'TypeScript', 'Leaflet', 'IA'],
+    image: '/projects/amais.webp',
+  },
+  {
     title: 'Bigode Banho e Tosa',
     tagline: 'Banho e tosa com agenda pelo porte do bicho',
     tags: ['Preço pelo porte', 'Lembrete de vacina', 'Painel da loja'],
